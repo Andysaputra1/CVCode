@@ -27,31 +27,26 @@ Mushroom Vision adalah aplikasi yang dapat mengidentifikasi berbagai jenis jamur
 ## 📁 Struktur Project
 
 ```
-Mushroom/
-├── backend/                    # Flask API Server
-│   ├── app.py                 # Main Flask application
-│   ├── best_mushroom_cnn.keras # Trained CNN model
-│   ├── mushroom_scaler_2.joblib # Feature scaler
-│   ├── mushroom_le_2.joblib   # Label encoder
-│   ├── check_classes.py       # Utility script
-│   └── requirements.txt       # Python dependencies
-│
-├── computervision/            # React Frontend
+CVCode/
+├── backend/                # Flask API Server
+│   ├── app.py              # Main Flask application
+│   ├── best_mushroom_cnn.keras
+│   ├── mushroom_scaler_2.joblib
+│   └── mushroom_le_2.joblib
+├── frontend/               # React (Vite) Frontend
 │   ├── src/
-│   │   ├── components/        # React components
-│   │   │   ├── Hero/         # Hero section
-│   │   │   ├── Navbar/       # Navigation bar
-│   │   │   └── Scanner/      # Image scanner component
-│   │   └── App.tsx           # Main app component
-│   ├── package.json          # Node dependencies
-│   └── vite.config.js        # Vite configuration
-│
-├── FOURTH TEST/               # Training notebooks
-│   └── AOL_CV_CNN_Manual_2.ipynb  # Model training notebook
-│
-├── run.bat                    # Quick start script (Windows)
-├── .gitignore                # Git ignore rules
-└── README.md                 # This file
+│   │   ├── components/     # UI Components (Hero, Navbar, Scanner)
+│   │   └── App.tsx
+│   └── package.json
+├── Testing_Experiment/     # Proses Research & Training
+│   ├── FIRST TEST/         # Percobaan awal (Notebook & Joblib)
+│   ├── SECOND TEST/        # Eksperimen Colab & model .keras
+│   ├── THIRD TEST/         # Iterasi model ketiga
+│   └── FOURTH_FINAL TEST/  # Notebook Final & Model Terbaik
+├── ONSITE TESTING/         # Sampel gambar jamur untuk pengujian langsung
+├── run.bat                 # Script otomatis untuk menjalankan project (Windows)
+├── linkDrive_dataset.txt   # Link external dataset (Google Drive)
+└── README.md               # Dokumentasi project
 ```
 
 ## 🚀 Prerequisites
@@ -68,10 +63,9 @@ Sebelum menjalankan project, pastikan sudah terinstall:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/your-username/mushroom-vision.git
-cd mushroom-vision
+git clone [https://github.com/Andysaputra1/CVCode.git](https://github.com/Andysaputra1/CVCode.git)
+cd CVCode
 ```
-
 ### 2. Setup Backend
 
 ```bash
@@ -193,7 +187,7 @@ Model dapat mengidentifikasi berbagai jenis jamur, termasuk (tidak terbatas pada
 ## 🌐 Deployment
 
 ### Live Demo
-- **URL:** [https://mushroom-vision-phi.vercel.app/](https://mushroom-vision-phi.vercel.app/)
+- **URL:** [https://computervision-indol.vercel.app/ ](https://computervision-indol.vercel.app/ )
 
 ### Frontend (Vercel)
 Sudah ter-deploy secara otomatis.
