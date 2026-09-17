@@ -1,232 +1,217 @@
-# 🍄 Mushroom Vision - Computer Vision Project
+# Mushroom Vision
 
-Aplikasi web berbasis Computer Vision untuk identifikasi dan klasifikasi berbagai jenis jamur menggunakan Deep Learning (CNN). Project ini dibuat untuk tugas akhir Computer Vision.
+Mushroom Vision is an academic computer vision project that classifies mushroom photos. A React interface sends an uploaded image to a Flask API, which returns a predicted class, a confidence score, and descriptive information.
 
-## 📋 Deskripsi
+The frontend, backend, trained model artifacts, and experiment notebooks are maintained in this repository. Clone it once to get the complete project; no separate repositories or Git submodules are needed.
 
-Mushroom Vision adalah aplikasi yang dapat mengidentifikasi berbagai jenis jamur dari gambar menggunakan model Convolutional Neural Network (CNN). Aplikasi ini dilengkapi dengan informasi tentang jenis jamur yang terdeteksi, termasuk deskripsi, region, dan status edibility (dapat dimakan/tidak).
+## How it works
 
-## 🛠️ Tech Stack
+1. The user selects an image in the browser and starts an analysis.
+2. The frontend sends the image to `POST /predict` on the backend.
+3. The backend resizes the image to 128 x 128 pixels and extracts HSV color histograms, GLCM statistics, Hu moments, HOG, LBP, and FAST keypoint statistics.
+4. A saved scaler transforms the feature vector. The vector is reshaped and passed to the trained CNN.
+5. A saved label encoder converts the prediction into a class name. The API adds description, region, and edibility metadata where available.
 
-### Backend
+The CNN receives extracted features rather than raw image pixels. The confidence score describes one prediction; it is not the model's overall accuracy. The interface and most descriptive metadata are currently in Indonesian.
 
-- **Python 3.x**
-- **Flask** - Web framework
-- **TensorFlow/Keras** - Deep Learning framework
-- **OpenCV** - Image processing
-- **scikit-learn** - Machine learning utilities
-- **scikit-image** - Feature extraction (HOG, LBP, GLCM)
+## Technology
 
-### Frontend
+| Component | Tools |
+| --- | --- |
+| Frontend | React 19, Vite 7, JavaScript/TSX, Lucide React |
+| API | Python, Flask, Flask-CORS |
+| Inference | TensorFlow/Keras, scikit-learn, joblib |
+| Image processing | OpenCV, scikit-image, NumPy |
+| Backend deployment | Gunicorn with the included `Procfile` |
 
-- **React 19** - UI framework
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Build tool
-- **Lucide React** - Icons
+## Repository layout
 
-## 📁 Struktur Project
-
-```
+```text
 CVCode/
-├── backend/                # Flask API Server
-│   ├── app.py              # Main Flask application
-│   ├── best_mushroom_cnn.keras
-│   ├── mushroom_scaler_2.joblib
-│   └── mushroom_le_2.joblib
-├── frontend/               # React (Vite) Frontend
-│   ├── src/
-│   │   ├── components/     # UI Components (Hero, Navbar, Scanner)
-│   │   └── App.tsx
-│   └── package.json
-├── Testing_Experiment/     # Proses Research & Training
-│   ├── FIRST TEST/         # Percobaan awal (Notebook & Joblib)
-│   ├── SECOND TEST/        # Eksperimen Colab & model .keras
-│   ├── THIRD TEST/         # Iterasi model ketiga
-│   └── FOURTH_FINAL TEST/  # Notebook Final & Model Terbaik
-├── ONSITE TESTING/         # Sampel gambar jamur untuk pengujian langsung
-├── run.bat                 # Script otomatis untuk menjalankan project (Windows)
-├── linkDrive_dataset.txt   # Link external dataset (Google Drive)
-└── README.md               # Dokumentasi project
+|-- backend/                         Flask API and inference artifacts
+|   |-- app.py                       Prediction endpoint and model loading
+|   |-- best_mushroom_cnn.keras.part0
+|   |-- best_mushroom_cnn.keras.part1
+|   |-- best_mushroom_cnn.keras.part2
+|   |-- mushroom_scaler_2.joblib      Scaler used by the API
+|   |-- mushroom_le_2.joblib          Label encoder used by the API
+|   |-- requirements.txt
+|   `-- Procfile
+|-- frontend/                        React application
+|   |-- src/components/              Hero, navigation, and image scanner
+|   `-- package.json
+|-- Testing_Experiment/              Training notebooks and saved artifacts
+|   |-- FIRST TEST/
+|   |-- SECOND TEST/
+|   |-- THIRD TEST/
+|   `-- FOURTH_FINAL TEST/
+|-- ONSITE TESTING/                   Sample images for manual testing
+|-- linkDrive_dataset.txt            Empty dataset-link placeholder
+|-- run.bat                          Windows launcher
+`-- README.md
 ```
 
-## 🚀 Prerequisites
+## Local setup
 
-Sebelum menjalankan project, pastikan sudah terinstall:
+### 1. Install prerequisites and clone
 
-- **Python 3.8+** - [Download Python](https://www.python.org/downloads/)
-- **Node.js 16+** dan **npm** - [Download Node.js](https://nodejs.org/)
-- **Git** - [Download Git](https://git-scm.com/)
-- **Git LFS** (untuk file model) - [Download Git LFS](https://git-lfs.github.com/)
-
-## 📦 Installation
-
-### 1. Clone Repository
+You need Git, Python with `pip` and `venv`, and Node.js with npm. The locked Vite version specifies Node.js `^20.19.0 || >=22.12.0` in its engine requirements. Use a Python version compatible with TensorFlow on your platform; backend dependencies are currently unpinned and this repository does not define a tested Python version.
 
 ```bash
 git clone https://github.com/Andysaputra1/CVCode.git
 cd CVCode
 ```
-Folder `backend/` dan `frontend/` sudah menjadi bagian dari repo ini. Cukup clone `CVCode`; tidak perlu clone repo terpisah atau menjalankan `git submodule update`.
 
-### 2. Setup Backend
+The repository includes large model artifacts, so cloning can take time.
+
+### 2. Set up the backend
+
+From the repository root, create a virtual environment:
 
 ```bash
-cd backend
-pip install -r requirements.txt
+python -m venv .venv
 ```
 
-**Dependencies yang akan terinstall:**
+Activate it in Windows PowerShell:
 
-- flask
-- flask-cors
-- opencv-python
-- numpy
-- scikit-image
-- scikit-learn
-- keras
-- tensorflow
-- joblib
-
-### 3. Setup Frontend
-
-```bash
-cd frontend
-npm install
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
-## ▶️ Cara Menjalankan
-
-### Opsi 1: Menggunakan run.bat (Windows)
-
-Double-click file `run.bat` di root folder. Script ini akan menjalankan backend dan frontend secara bersamaan.
-
-### Opsi 2: Manual (Semua OS)
-
-#### Jalankan Backend
+Or in macOS/Linux:
 
 ```bash
+source .venv/bin/activate
+```
+
+Install dependencies and start the API:
+
+```bash
+python -m pip install -r backend/requirements.txt
 cd backend
 python app.py
 ```
 
-Backend akan berjalan di **http://localhost:5000**
+On first startup, `app.py` joins the three `.keras.part*` files into `backend/best_mushroom_cnn.keras`. Keep all three parts in the backend folder and allow disk space for both the parts and the assembled model. An existing assembled model is reused.
 
-#### Jalankan Frontend (Terminal baru)
+Wait for `Model load success.` in the terminal. The local API runs at `http://localhost:5000`. It exposes `/predict`; there is no homepage route at `/`.
+
+### 3. Connect the frontend to the local API
+
+The frontend currently uses a hardcoded Railway API address. For local development, open `frontend/src/components/Scanner/Scanner.tsx` and change `API_URL` to:
+
+```tsx
+const API_URL = "http://localhost:5000";
+```
+
+There is no environment-variable setting for this address. Starting the local backend alone does not redirect the frontend to it.
+
+### 4. Start the frontend
+
+Open a second terminal at the repository root:
 
 ```bash
 cd frontend
+npm ci
 npm run dev
 ```
 
-Frontend akan berjalan di **http://localhost:5173** (atau port lain yang tersedia)
+Open the URL printed by Vite, normally `http://localhost:5173`. Select an image from `ONSITE TESTING/`, then click the analysis button to request a prediction.
 
-### Verifikasi Setup
+### Optional Windows launcher
 
-1. Buka browser dan akses **http://localhost:5173**
-2. Pastikan backend sudah running (check console untuk pesan "Model load success")
-3. Upload gambar jamur untuk testing
+After installing dependencies and setting the API address, run `run.bat` from the repository root with the Python virtual environment activated. It opens separate backend and frontend terminals.
 
-## 🔌 API Documentation
+The launcher does not install dependencies. Its summary currently prints port `3000` for the frontend; use the URL printed by Vite instead.
 
-### Endpoint: `/predict`
+## API reference
 
-**Method:** `POST`
+### `POST /predict`
 
-**Content-Type:** `multipart/form-data`
+Send a `multipart/form-data` request with an image file in the `image` field. From the repository root:
 
-**Request:**
-
-- `image` (file): Gambar jamur yang akan diidentifikasi
-
-**Response (Success):**
-
-```json
-{
-  "name": "Morchella",
-  "confidence": 0.95,
-  "desc": "Morel sejati, berbentuk sarang lebah, sangat dicari.",
-  "region": "Hemisfer Utara",
-  "edibility": "Dapat Dimakan (Istimewa)"
-}
+```bash
+curl -X POST http://localhost:5000/predict -F "image=@ONSITE TESTING/morchella.jpeg"
 ```
 
-**Response (Error):**
+In Windows PowerShell, use `curl.exe` if `curl` resolves to a PowerShell alias.
+
+A successful response has these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Predicted class from the saved label encoder |
+| `confidence` | Numeric model score for the prediction; the UI multiplies it by 100 |
+| `desc` | Description from the backend metadata, or a fallback |
+| `region` | Region from the backend metadata, or a fallback |
+| `edibility` | Edibility label from the backend metadata, or a fallback |
+
+Errors return a JSON object containing an `error` message:
 
 ```json
-{
-  "error": "Error message"
-}
+{"error": "No image uploaded"}
 ```
 
-## 🍄 Jenis Jamur yang Dapat Diidentifikasi
+| HTTP status | Meaning |
+| --- | --- |
+| `200` | Prediction completed |
+| `400` | Missing image field or an image that cannot be decoded |
+| `500` | Model loading, feature extraction, or prediction failed |
 
-Model dapat mengidentifikasi berbagai jenis jamur, termasuk (tidak terbatas pada):
+## Models and experiments
 
-- **Agaricus** - Jamur kancing
-- **Boletus** - Porcini
-- **Chanterelle** - Jamur corong oranye
-- **Morchella** - Morel
-- **Amanita** - Jamur beracun
-- **Pleurotus** - Jamur tiram
-- **Tuber** - Truffle
-- Dan banyak lagi...
+The API uses the model parts, `mushroom_scaler_2.joblib`, and `mushroom_le_2.joblib` in `backend/`. Other artifacts are retained for experiments and are not automatically selected by the API.
 
-*Catatan: Model dilatih dengan dataset tertentu, akurasi mungkin bervariasi tergantung kualitas gambar.*
+The final experiment notebook is `Testing_Experiment/FOURTH_FINAL TEST/AOL_CV_CNN_Manual_2.ipynb`. Earlier experiments are kept in adjacent folders. The dataset-link file is currently empty, so it does not provide a training dataset download.
 
-## 🔧 Model Information
+The committed model parts and joblib files are regular Git files. Although `backend/.gitattributes` contains a Git LFS rule for complete `.keras` files, the included `.keras.part*` files do not match that rule and do not require an LFS download.
 
-- **Architecture:** CNN (Convolutional Neural Network)
-- **Input Size:** 128x128 pixels
-- **Features:** Kombinasi HOG, LBP, GLCM, dan HSV histograms
-- **Training:** Dilakukan di notebook `FOURTH TEST/AOL_CV_CNN_Manual_2.ipynb`
+## Frontend commands
 
-## 📝 Development Notes
+Run these inside `frontend/`:
 
-- Model files (`.keras`, `.joblib`) dikelola menggunakan **Git LFS** karena ukuran yang besar
-- Pastikan Git LFS sudah terinstall sebelum clone repository
-- Jika model files tidak ter-download, jalankan: `git lfs pull`
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependencies from the lockfile |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the frontend into `dist/` |
+| `npm run preview` | Preview the frontend build locally |
+| `npm run lint` | Run the existing ESLint configuration |
 
-## 🌐 Deployment
+The ESLint configuration targets JavaScript and JSX files. These commands do not provide a separate TypeScript type-checking step.
 
-### Live Demo
-- **URL:** [https://computervision-indol.vercel.app/ ](https://computervision-indol.vercel.app/ )
+## Deployment configuration
 
-### Frontend (Vercel)
-Sudah ter-deploy secara otomatis.
+When deploying from this combined repository, use `frontend/` as the frontend project root and `backend/` as the backend service root. The frontend build command is `npm run build`, with `dist/` as the output directory. Set `API_URL` to the deployed backend address before building.
 
-### Backend (Railway)
-**Status:** Active (Trial Mode)
+The backend includes a `Procfile` that launches Gunicorn using the hosting environment's `PORT` value. Use that production entry point instead of the Flask debug server started by `python app.py`.
 
-> [!WARNING]
-> **Masa Berlaku Deployment Backend:**
-> Backend deployment di Railway menggunakan **Trial Plan** yang akan berakhir dalam **30 hari**.
->
-> **Jika deployment mati/trial habis:**
-> 1. Gunakan opsi **Jalankan Lokal** menggunakan `run.bat` di laptop Anda.
-> 2. `run.bat` sudah diupdate untuk otomatis menginstall semua dependencies yang diperlukan.
-> 3. Aplikasi akan berjalan 100% normal di localhost.
+The previously documented frontend address is `https://computervision-indol.vercel.app/`. The frontend source currently points to `https://backendcv-production-c990.up.railway.app`. These addresses are recorded for reference; their availability has not been verified. Combining the source repositories does not automatically update existing hosting integrations.
 
-## ⚠️ Important Notes
+## Troubleshooting
 
-- **Jangan mengandalkan aplikasi ini untuk menentukan apakah jamur aman untuk dimakan.** Selalu konsultasikan dengan ahli jamur (mycologist) profesional.
-- Model ini untuk tujuan edukasi dan demonstrasi Computer Vision saja.
-- Akurasi model tergantung pada kualitas dan kondisi gambar input.
+| Problem | What to check |
+| --- | --- |
+| Frontend cannot reach the API | Confirm `API_URL`, check that the backend is running, and read both terminal logs. |
+| API reports `Model not loaded` | Read the startup error and confirm all model parts, the scaler, and the label encoder are present. |
+| Assembled model is incomplete | Stop the backend, remove only the generated `backend/best_mushroom_cnn.keras`, and restart to rebuild it from the original parts. |
+| Dependency installation fails | Check Python/platform compatibility with the packages; backend versions are not pinned. |
+| Browser URL differs from the launcher message | Use the actual URL printed by Vite. |
 
-## 📄 License
+## Limitations
 
-Project ini dibuat untuk tujuan akademis (tugas akhir Computer Vision).
+This project is an educational demonstration. Predictions and edibility metadata must not be used to decide whether a mushroom is safe to eat. Image quality, unsupported classes, and differences from the training data can affect results.
 
-## 👤 Author
+## Authors
 
-* CALVIN JUNAIDY - 2702225865
-* JANICE TIFFANY - 2702215630
-* ANDY SAPUTRA - 2702234094
+| Name | Student ID |
+| --- | --- |
+| Calvin Junaidy | 2702225865 |
+| Janice Tiffany | 2702215630 |
+| Andy Saputra | 2702234094 |
 
-## 🙏 Acknowledgments
+Developed for a Computer Vision course project. Frontend implementation by Andy Saputra.
 
-- Frontend component dibuat oleh ANDY SAPUTRA - 2702234094
-- Dataset dan model training menggunakan teknik Computer Vision modern
+## License
 
----
-
-**⚠️ Disclaimer:** Aplikasi ini tidak dimaksudkan sebagai pengganti konsultasi profesional untuk identifikasi jamur yang aman untuk dikonsumsi. Selalu berhati-hati dan konsultasikan dengan ahli sebelum mengonsumsi jamur liar.
+No license file is currently included in this repository.

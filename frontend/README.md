@@ -1,16 +1,27 @@
-# React + Vite
+# Mushroom Vision Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React and Vite interface for Mushroom Vision. Users can upload a mushroom photo, request a prediction from the Flask API, and view the predicted class, confidence score, and descriptive metadata.
 
-Currently, two official plugins are available:
+This folder is part of the main CVCode repository. See the [project README](../README.md) for backend setup, model files, API documentation, and complete local development instructions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Development
 
-## React Compiler
+From this folder:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Use the URL printed by Vite. To connect to a local backend, set `API_URL` in `src/components/Scanner/Scanner.tsx` to `http://localhost:5000`. The checked-in value points to the previously configured Railway service.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint for the configured JavaScript and JSX files |
+
+The interface includes TSX components, but there is no separate TypeScript type-checking command in this project. Interface text is currently in Indonesian.
