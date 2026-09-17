@@ -63,9 +63,11 @@ Sebelum menjalankan project, pastikan sudah terinstall:
 ### 1. Clone Repository
 
 ```bash
-git clone [https://github.com/Andysaputra1/CVCode.git](https://github.com/Andysaputra1/CVCode.git)
+git clone https://github.com/Andysaputra1/CVCode.git
 cd CVCode
 ```
+Folder `backend/` dan `frontend/` sudah menjadi bagian dari repo ini. Cukup clone `CVCode`; tidak perlu clone repo terpisah atau menjalankan `git submodule update`.
+
 ### 2. Setup Backend
 
 ```bash
@@ -88,7 +90,7 @@ pip install -r requirements.txt
 ### 3. Setup Frontend
 
 ```bash
-cd computervision
+cd frontend
 npm install
 ```
 
@@ -112,7 +114,7 @@ Backend akan berjalan di **http://localhost:5000**
 #### Jalankan Frontend (Terminal baru)
 
 ```bash
-cd computervision
+cd frontend
 npm run dev
 ```
 
